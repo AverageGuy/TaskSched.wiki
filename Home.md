@@ -46,7 +46,7 @@ Can be a good choice for specific situations where tasks have well-defined execu
 4. **Immediate or delayed execution**: Tasks can be scheduled to run immediately when enabled or wait for the interval to expire.
 5. **Task restart and parameter modification**: Tasks can be restarted with original or new parameters (interval, callback function, etc.).
 6. **Flexible timing control**: The scheduler can be run periodically in the main loop.
-7. **Safe pointer implementation**: Uses `SafePtr` for improved memory management and safety.
+
 
 ## Installation
 
@@ -65,8 +65,8 @@ Or download the [ZIP](https://github.com/AverageGuy/pyconky/archive/refs/heads/m
 Tasks are created using the `Task` constructor:
 
 ```cpp
-SafePtr<Task> task = SafePtr<Task>(new Task(callback, interval, enabled, iterations, name, runImmediately));
-SafePtr<Task> task = SafePtr<Task>(new Task(VoidCallBack, interval, enabled, iterations, name, runImmediately));
+Task *task = new Task(callback, interval, enabled, iterations, name, runImmediately);
+Task *task = new Task(VoidCallBack, interval, enabled, iterations, name, runImmediately);
 ```
 
 - `TaskCallback`: Function to be called (must accept a `Task*` parameter)
@@ -110,16 +110,45 @@ See the `examples` directory for basic examples of blinking an LED using TaskSch
 
 There are two main classes used  in this library, they are the Task class and the Sched class.  The Task class includes members and methods to describe and manipulate the task.  An instance of the Task class contains a c++ function.  A task is then added to a queue that is  scheduled for running by the scheduler which is an instance of the Sched class. 
 An example of a Task and a description:
-`   void turnLedOn(Task *ta) {
+```  void turnLedOn(Task *ta) {
 // code to turn a led on
 ...
 }   
     Task *t = new Task(turnLedOn, 1000,true,20,"OnOff",true);
-` 
-Note, the task pointer should reside in global scope for hopefully obvious reasons.  You will most likely lose memory if a pointer resides in a function because in most Arduino programs, there are no functions that stay in scope for very long.  
+``` 
+Note, the task pointer should reside in global scope for hopefully obvious reasons.  You will most likely lose memory if a pointer resides in a function because in most Arduino programs, there are no functions that stay in scope for very long. 
+
+
 The first parameter in the Task constructor is the function name.  This is a void function.  It shouldn't return a value.  The second parameter is a number, "interval".  It designates the number of milliseconds between iterations of the function being executed, and possibly between the time the task is enabled and the first iteration.  The second option just described depends on the 6th parameter, which is a boolean value of either true if the task is executed without delay the first time it's run, or false if the task needs to delay for the interval specified.  In this case the function will be executed immediately on being enabled and then run after a delay of one second.  The third parameter is another boolean the tells the scheduler whether the Task is initially enabled or not.  If not, then the scheduler will not consider executing the task until something enables the task. The 4th parameter is the iteration count. This limits the task from being executed more than the iteration count. The 5th parameter is a String variable that gives the task a name.  The name has no meaning beyond being stored in the Task object for identification. 
 
-This task is enabled and will run immediately upon being scheduled.  It will run every one second after that for a maximum of 20 iterations.  
+This task is enabled and will run immediately upon being scheduled.  It will run every one second after that for a maximum of 20 iterations.
+
+Sample program structure:
+```
+#include <TaskSched.h>
+...
+Sched scheduler;
+void firstPass();
+...
+Task *t1;
+Task *t2 = new Task(firstPass,500, true, 1,"First",true);
+Task t3 = Task(periodic,5.1*TASK_MINUTE, true, 1,"Status",false);
+...
+setup()
+...
+t1=new Task(getData,5*TASK_SECOND, true, 1,"Data collection",false);
+...
+scheduler.begin();
+scheduler.addTask(t1);
+scheduler.addTask(t2);
+scheduler.addTask(&t3);
+...
+void loop()
+{
+scheduler.run();
+}
+
+```  
 
 ## API Reference
 
