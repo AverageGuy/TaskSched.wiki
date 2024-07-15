@@ -110,7 +110,8 @@ See the `examples` directory for basic examples of blinking an LED using TaskSch
 
 There are two main classes used  in this library, they are the Task class and the Sched class.  The Task class includes members and methods to describe and manipulate the task.  An instance of the Task class contains a c++ function.  A task is then added to a queue that is  scheduled for running by the scheduler which is an instance of the Sched class. 
 An example of a Task and a description:
-```  void turnLedOn(Task *ta) {
+```  
+void turnLedOn(Task *ta) {
 // code to turn a led on
 ...
 }   
