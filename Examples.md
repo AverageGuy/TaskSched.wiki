@@ -47,3 +47,37 @@ This Arduino program demonstrates functionalities for an ESP8266, ESP32, or Rasp
 - Prints messages throughout the program's execution to track different stages and events.
 
 **Overall, this program demonstrates a versatile setup for an ESP-based device with features for network connectivity, web server functionality, OTA updates, MQTT communication, task scheduling, Telnet support, and informative serial communication.** 
+
+# SkedBlink1
+This Arduino program demonstrates basic task scheduling using the TaskSched library to control LED blinking. Here are its key features:
+
+**LED Blinking:**
+
+- Blinks an LED connected to the `LED_BUILTIN` pin (adjust if needed for your board).
+- Toggles the LED on and off every second for a total of 20 iterations (40 seconds).
+
+**Task Scheduling:**
+
+- Utilizes the TaskSched library to create and manage two tasks:
+    - `turnLedOn`: Turns the LED on, prints a message with the current time (OnTime), and sets the interval for the next execution (2 seconds).
+    - `turnLedOff`: Turns the LED off, prints a message with the current time (OffTime), sets the interval for the next execution (initially 1 second, then switches to 2 seconds), and restarts the `turnLedOn` task.
+- Tasks are scheduled with specified intervals and total iterations.
+- The `scheduler.addTask` function adds tasks to the scheduler.
+
+**Serial Communication:**
+
+- Uses `Serial` communication to print messages for debugging and monitoring.
+    - Prints "Turn on" and "Turn off" messages for each task execution.
+    - Prints the current time ("OnTime" and "OffTime") when turning the LED on or off using `millis()` and formatting milliseconds as a string.
+    - Prints the scheduler's status information using `scheduler.displayStatus(true)`.
+
+**Loop Function:**
+
+- The `loop` function simply calls the `scheduler.run()` function to execute the scheduled tasks.
+
+**Limitations:**
+
+- The program includes commented-out code for validating even/odd second blinks, which is not implemented in the current version.
+- The program doesn't explicitly handle the end condition (20 iterations) for the LED blinking.
+
+**Overall, this program provides a basic example of task scheduling and LED blinking using the TaskSched library.**
