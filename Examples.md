@@ -81,3 +81,36 @@ This Arduino program demonstrates basic task scheduling using the TaskSched libr
 - The program doesn't explicitly handle the end condition (20 iterations) for the LED blinking.
 
 **Overall, this program provides a basic example of task scheduling and LED blinking using the TaskSched library.**
+
+# SkedBlink2
+This Arduino program demonstrates a more advanced use of task scheduling and LED blinking using the TaskSched library, with the ability to dynamically change LED behavior through serial commands. Here's a breakdown of its features:
+
+**LED Blinking and Task Switching:**
+
+- Aims to turn an LED on and off every second for 20 iterations.
+- Achieves this by using a single task (`t`) that dynamically switches its callback function between `turnLedOn` and `turnLedOff` within the same task object.
+- `turnLedOn` turns the LED on, sets the callback to `turnLedOff`, and names the task "Off."
+- `turnLedOff` turns the LED off, sets the callback to `turnLedOn`, and names the task "On."
+- This approach avoids creating separate tasks for turning the LED on and off, reducing memory usage.
+
+**Task Management:**
+
+- Defines three tasks:
+    - `t`: The main task that alternates between `turnLedOn` and `turnLedOff`.
+    - `t1`: A dummy task that runs four times every second (for demonstration purposes).
+    - `t2`: Another dummy task that runs every two seconds (demonstrates different constructor options).
+- Uses `scheduler.addTask` to add tasks to the scheduler.
+
+**Serial Communication and Dynamic Control:**
+
+- Allows sending commands through the serial monitor to retrieve the scheduler's status.
+- Parses incoming serial data using string manipulation functions (`strtok`) to identify commands.
+- If the command starts with "status," it retrieves and prints the scheduler's status information using `scheduler.displayStatus(true)`.
+
+**Additional Points:**
+
+- The program includes comments explaining the usage of different TaskSched library functions and constructors.
+- It demonstrates dynamic memory allocation using `new` for the temporary buffer (`buf`) used during serial data parsing.
+- A safety check is implemented to limit the length of received serial data to avoid potential buffer overflows.
+
+**Overall, this program showcases a more intricate approach to task scheduling and LED control, along with the ability to interact with the program through serial commands.**
