@@ -104,10 +104,7 @@ void loop() {
 }
 ```
 
-## Examples
-
-See the `examples` directory for basic examples of blinking an LED using TaskSched.
-
+### More
 There are two main classes used  in this library, they are the Task class and the Sched class.  The Task class includes members and methods to describe and manipulate the task.  An instance of the Task class contains a c++ function.  A task is then added to a queue that is  scheduled for running by the scheduler which is an instance of the Sched class. 
 An example of a Task and a description:
 ```  
@@ -150,6 +147,10 @@ scheduler.run();
 }
 
 ```  
+
+## Examples
+
+See the `examples` directory for basic examples of blinking an LED using TaskSched. Also the next page of this wiki has a brief description of the examples.
 
 ## API Reference
 
