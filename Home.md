@@ -89,6 +89,7 @@ Key methods for managing tasks:
 - `isEnabled()`: Check if the task is enabled
 - `isFirstIteration()`: Check if it's the first iteration
 - `isLastIteration()`: Check if it's the last iteration
+- `Task::formatMS()`: Static function to Format an unsigned long into a string of the format MM:SS.mmm Minutes, Seconds, milliseconds
 
 ### Scheduler
 
@@ -173,6 +174,10 @@ void loop() {
   scheduler.run();
 }
 ````
+There is one static method in the Task class and that is the formatMMSS() method.  As it is a class method and not an object method you need to call it as:
+```    String intervalStr=Task::formatMMSS(interval);
+       // if interval = 105040 ms, then intervalStr will be 01:45.040
+```
 ## Examples
 
 See the `examples` directory for basic examples of blinking an LED using TaskSched. Also the next page of this wiki has a brief description of the examples.
