@@ -175,8 +175,9 @@ void loop() {
 }
 ````
 There is one static method in the Task class and that is the formatMMSS() method.  As it is a class method and not an object method you need to call it as:
-```    String intervalStr=Task::formatMMSS(interval);
-       // if interval = 105040 ms, then intervalStr will be 01:45.040
+```    
+    String intervalStr=Task::formatMMSS(interval);
+    /** if interval = 105040 ms, then intervalStr will be 01:45.040 */
 ```
 ## Examples
 
