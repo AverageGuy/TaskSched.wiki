@@ -1,5 +1,5 @@
-There is a complex example in the examples directory, Demo
-Here's a summary:
+# DemoTemplate
+
 
 This Arduino program demonstrates functionalities for an ESP8266, ESP32, or Raspberry Pi Pico W (with WiFi) using libraries like ElegantOTA, TaskSched, TelnetSpy, and PubSubClient. Here's a breakdown of its key features:
 
