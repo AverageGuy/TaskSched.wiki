@@ -71,11 +71,11 @@ Task *task = new Task(VoidCallBack, interval, enabled, iterations, name, runImme
 
 - `TaskCallback`: Function to be called (must accept a `Task*` parameter)
 - `VoidCallback`: Function to be called (no parameter)
-- `interval`: Time between calls milliseconds if integer
-- `enabled`: Whether the task starts enabled
-- `iterations`: Number of times to run (0 for infinite)
-- `name`: Descriptive name for the task
-- `runImmediately`: Whether to run immediately when enabled without waiting for interval to expire
+- `interval`: Time between calls milliseconds (default: 5000)
+- `enabled`: Whether the task starts enabled (default: false)
+- `iterations`: Number of times to run (0 for infinite) (default: 0)
+- `name`: Descriptive name for the task (Default: "Unk"
+- `runImmediately`: Whether to run immediately when enabled without waiting for interval to expire (Default: false)
 
 ### Task Methods
 
@@ -127,18 +127,20 @@ Task *t = new Task(turnLedOn, 1000, true, 20, "OnOff", true);
 ### Task Constructor Breakdown:
 
 * turnLedOn: The function pointer to the task's execution code. This function should be of type void.
-* 1000: The interval in milliseconds between task executions.
+* 1000: The interval in milliseconds between task executions (optional, default is 5000).
 * true: Enables immediate execution (optional, default is false).
 * 20: The maximum number of times the task will be executed (optional, default is 0 for unlimited).
 * "OnOff": A descriptive name for the task (optional).
 * true: Enables the task initially (optional, default is false).
 ### Task Properties:
 
+* function: The function to be called when the task is to be executed.
 * interval: The time delay between task executions (in milliseconds).
-* immediate: Whether to run the task immediately after enabling it.
-* iterationLimit: The maximum number of times the task will run.
 * enabled: Whether the task is currently scheduled for execution.
+* iterationLimit: The maximum number of times the task will run.
 * name: A user-defined name for the task (for identification).
+* immediate: Whether to run the task immediately after enabling it.
+
 ### Sample Program Structure:
 
 Here's a basic structure for an Arduino program using TaskSched:
