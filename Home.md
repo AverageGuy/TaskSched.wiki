@@ -104,8 +104,8 @@ void loop() {
 }
 ```
 
-### More
-There are two main classes used  in this library, they are the Task class and the Sched class.  The Task class includes members and methods to describe and manipulate the task.  An instance of the Task class contains a c++ function.  A task is then added to a queue that is  scheduled for running by the scheduler which is an instance of the Sched class. 
+### More examples
+
 An example of a Task and a description:
 ```  
 void turnLedOn(Task *ta) {
@@ -148,6 +148,68 @@ scheduler.run();
 
 ```  
 
+## Task Creation and Scheduling with TaskSched
+
+This section explains how to create and manage tasks using the TaskSched library.
+
+Task Object:
+
+A Task object represents a scheduled function execution. It defines the function to be called, the interval between executions, and other properties. Here's an example task named "OnOff" that turns an LED on and off:
+
+C++
+void turnLedOn(Task *ta) {
+  // Code to turn LED on
+  ...
+}
+
+Task *t = new Task(turnLedOn, 1000, true, 20, "OnOff", true);
+Use code [with caution.](https://github.com/faq#coding)
+
+Task Constructor Breakdown:
+
+turnLedOn: The function pointer to the task's execution code. This function should be of type void.
+1000: The interval in milliseconds between task executions.
+true: Enables immediate execution (optional, default is false).
+20: The maximum number of times the task will be executed (optional, default is 0 for unlimited).
+"OnOff": A descriptive name for the task (optional).
+true: Enables the task initially (optional, default is false).
+Task Properties:
+
+interval: The time delay between task executions (in milliseconds).
+immediate: Whether to run the task immediately after enabling it.
+iterationLimit: The maximum number of times the task will run.
+enabled: Whether the task is currently scheduled for execution.
+name: A user-defined name for the task (for identification).
+Sample Program Structure:
+
+Here's a basic structure for an Arduino program using TaskSched:
+
+C++
+#include <TaskSched.h>
+
+Sched scheduler;  // Global scheduler object
+
+// Task function definitions...
+
+void setup() {
+  // ...
+
+  // Create tasks
+  t1 = new Task(getData, 5 * TASK_SECOND, true, 1, "Data collection", false);
+  t2 = new Task(firstPass, 500, true, 1, "First", true);
+  Task t3 = Task(periodic, 5.1 * TASK_MINUTE, true, 1, "Status", false);
+
+  // Add tasks to the scheduler
+  scheduler.addTask(t1);
+  scheduler.addTask(t2);
+  scheduler.addTask(&t3);
+
+  scheduler.begin();
+}
+
+void loop() {
+  scheduler.run();
+}
 ## Examples
 
 See the `examples` directory for basic examples of blinking an LED using TaskSched. Also the next page of this wiki has a brief description of the examples.
