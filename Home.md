@@ -152,10 +152,11 @@ scheduler.run();
 
 This section explains how to create and manage tasks using the TaskSched library.
 
-Task Object:
+### Task Object:
 
 A Task object represents a scheduled function execution. It defines the function to be called, the interval between executions, and other properties. Here's an example task named "OnOff" that turns an LED on and off:
 
+```
 C++
 void turnLedOn(Task *ta) {
   // Code to turn LED on
@@ -163,27 +164,28 @@ void turnLedOn(Task *ta) {
 }
 
 Task *t = new Task(turnLedOn, 1000, true, 20, "OnOff", true);
-Use code [with caution.](https://github.com/faq#coding)
+```
 
-Task Constructor Breakdown:
+### Task Constructor Breakdown:
 
-turnLedOn: The function pointer to the task's execution code. This function should be of type void.
-1000: The interval in milliseconds between task executions.
-true: Enables immediate execution (optional, default is false).
-20: The maximum number of times the task will be executed (optional, default is 0 for unlimited).
-"OnOff": A descriptive name for the task (optional).
-true: Enables the task initially (optional, default is false).
-Task Properties:
+* turnLedOn: The function pointer to the task's execution code. This function should be of type void.
+* 1000: The interval in milliseconds between task executions.
+* true: Enables immediate execution (optional, default is false).
+* 20: The maximum number of times the task will be executed (optional, default is 0 for unlimited).
+* "OnOff": A descriptive name for the task (optional).
+* true: Enables the task initially (optional, default is false).
+#### Task Properties:
 
-interval: The time delay between task executions (in milliseconds).
-immediate: Whether to run the task immediately after enabling it.
-iterationLimit: The maximum number of times the task will run.
-enabled: Whether the task is currently scheduled for execution.
-name: A user-defined name for the task (for identification).
-Sample Program Structure:
+* interval: The time delay between task executions (in milliseconds).
+* immediate: Whether to run the task immediately after enabling it.
+* iterationLimit: The maximum number of times the task will run.
+* enabled: Whether the task is currently scheduled for execution.
+* name: A user-defined name for the task (for identification).
+#### Sample Program Structure:
 
 Here's a basic structure for an Arduino program using TaskSched:
 
+```
 C++
 #include <TaskSched.h>
 
@@ -210,6 +212,7 @@ void setup() {
 void loop() {
   scheduler.run();
 }
+````
 ## Examples
 
 See the `examples` directory for basic examples of blinking an LED using TaskSched. Also the next page of this wiki has a brief description of the examples.
