@@ -106,6 +106,7 @@ This Arduino program demonstrates a more advanced use of task scheduling and LED
 - Allows sending commands through the serial monitor to retrieve the scheduler's status.
 - Parses incoming serial data using string manipulation functions (`strtok`) to identify commands.
 - If the command starts with "status," it retrieves and prints the scheduler's status information using `scheduler.displayStatus(true)`.
+- It demonstrates two different methods of enumerating the elements of a list, specifically the list of tasks that the scheduler maintains.
 
 **Additional Points:**
 
