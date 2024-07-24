@@ -105,7 +105,7 @@ This Arduino program demonstrates a more advanced use of task scheduling and LED
 
 - Allows sending commands through the serial monitor to retrieve the scheduler's status.
 - Parses incoming serial data using string manipulation functions (`strtok`) to identify commands.
-- If the command starts with "status," it retrieves and prints the scheduler's status information using `scheduler.displayStatus(true)`.
+- If the command starts with "status," it retrieves and prints the scheduler's status information.
 - It demonstrates two different methods of enumerating the elements of a list, specifically the list of tasks that the scheduler maintains.
 
 **Additional Points:**
@@ -115,3 +115,36 @@ This Arduino program demonstrates a more advanced use of task scheduling and LED
 - A safety check is implemented to limit the length of received serial data to avoid potential buffer overflows.
 
 **Overall, this program showcases a more intricate approach to task scheduling and LED control, along with the ability to interact with the program through serial commands.**
+
+Here's a sample output from sending "status" and "list" to the SkedBlink2.ino app:
+
+<pre>
+137 Found status
+
+Task On, Enabled? 0, Diff 01:09.816, Interval 00:01.000, RunIm 0\\
+Task On1, Enabled? 0, Diff 01:05.543, Interval 00:01.000, RunIm 0
+Task On2, Enabled? 0, Diff 01:29.292, Interval 00:02.000, RunIm 0
+
+137 Found status
+
+Task On, Enabled? 0, Diff 10:41.680, Interval 00:01.000, RunIm 0
+Task On1, Enabled? 0, Diff 10:37.407, Interval 00:01.000, RunIm 0
+Task On2, Enabled? 0, Diff 11:01.156, Interval 00:02.000, RunIm 0
+</pre>
+The first field in the output is the name, the value of the enabled flag is shown next followed by the interval between the last time the task was run and the millisecond timer.  If the task had been enabled that interval would never have been greater than the interval value.  The interval is show as MM:SS.MSE as produced by the formatMS() function.  The last field is the boolean value of the run immediately flag.
+<pre>
+137 Found list
+
+This output was produced by asking the getTasks function
+to provide a list of the tasks.  It then prints the names
+of each task.
+Name=Off
+Name=On1
+Name=On2
+This output was produced by using the read function of the SimpleList class
+to return a task.  We use the task getName function to print the name.
+Name=Off
+Name=On1
+Name=On2
+</pre>
+Look at the source for the SkedBlink2.ino to see how these different outputs were structured. 
