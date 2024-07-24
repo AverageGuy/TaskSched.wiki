@@ -147,4 +147,4 @@ Name=Off
 Name=On1
 Name=On2
 </pre>
-Look at the source for the SkedBlink2.ino to see how these different outputs were structured. 
+Look at the source for the SkedBlink2.ino to see how these different outputs were structured. If we run these last two tests multiple times, the first example will give the same results each time.  The second one will only give you results the first time.  After that the "buffer" is empty.  To get it to give you more results, you need to issue a "rewind()" function before starting the reads.
