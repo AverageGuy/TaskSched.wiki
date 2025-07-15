@@ -181,7 +181,7 @@ There is one static method in the Task class and that is the formatMMSS() method
 ```
 ## Examples
 
-See the `examples` directory for basic examples of blinking an LED using TaskSched. Also the next page [Examples](https://github.com/AverageGuy/TaskSched/wiki/)  of this wiki has a brief description of the examples.
+See the `examples` directory for basic examples of blinking an LED using TaskSched. Also the next page [Examples](https://github.com/AverageGuy/TaskSched/wiki/Examples)  of this wiki has a brief description of the examples.
 
 ## API Reference
 
