@@ -185,7 +185,7 @@ See the `examples` directory for basic examples of blinking an LED using TaskSch
 
 ## API Reference
 
-For detailed API documentation, please refer to the Doxygen-generated documentation [TaskSched](full-URL-of-wiki-page).
+For detailed API documentation, please refer to the Doxygen-generated documentation [TaskSched](https://averageguy.github.io/task-docs/).
 
 ## Issues
 
