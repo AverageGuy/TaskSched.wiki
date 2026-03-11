@@ -191,7 +191,9 @@ For detailed API documentation, please refer to the Doxygen-generated documentat
 
 If you encounter any issues or have feature requests, please open an issue on the GitHub repository.
 
-If you are running the DemoTemplate32 example on a RISC-V ESP32 chip, like the -c3 or -s3 then you may encounter a problem with the TelnetSpy library.  In the examples directory there is a file, telnetspy.patch that can be applied to the TelnetSpy.cpp file. Run  "patch TelnetSpy.cpp < telnetspy.patch" to produce a working version of TelnetSpy that will compile correctly.  Be sure you have the 1.41 version of TelnetSpy.  The version can be found around line 6 of the TelnetSpy.cpp file.
+If you are running the DemoTemplate32 example on a RISC-V ESP32 chip, like the -c3 or -s3 then you may encounter a problem with the TelnetSpy library.  In the examples directory there is a file, telnetspy.patch that can be applied to the TelnetSpy.cpp file. 
+
+Find the source and Run  "patch TelnetSpy.cpp < telnetspy.patch" to produce a working version of TelnetSpy that will compile correctly.  Be sure you have the 1.41 version of TelnetSpy.  The version can be found around line 6 of the TelnetSpy.cpp file.
 
 ## Contributing
 
